@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9623
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.meterreadingvendingcollectionrouteschedulin.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9623")
+  (:iri-base "https://itonami.cloud/ns/meter-reading-vending-collection-route-schedulin#")
+
+  (class :meter-reading-vending-collection-route-schedulin/MeterReadingRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:meter-reading-vending-collection-route-schedulin/DomainGovernedArtifact])
+    (:primary-key :meter-reading-vending-collection-route-schedulin/routeId)
+    (:required [:meter-reading-vending-collection-route-schedulin/routeId :meter-reading-vending-collection-route-schedulin/routeCode :meter-reading-vending-collection-route-schedulin/scheduledDate :meter-reading-vending-collection-route-schedulin/estimatedDurationMinutes :meter-reading-vending-collection-route-schedulin/totalStops :meter-reading-vending-collection-route-schedulin/isActive :meter-reading-vending-collection-route-schedulin/approvalId])
+    (:invariant "Every route activation and meter reading commit must pass through the governor's :govern -> :decide -> :commit pipeline; no record may bypas")
+    (:meaning "governor"))
+
+  (class :meter-reading-vending-collection-route-schedulin/FieldCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:meter-reading-vending-collection-route-schedulin/DomainGovernedArtifact])
+    (:primary-key :meter-reading-vending-collection-route-schedulin/crewMemberId)
+    (:required [:meter-reading-vending-collection-route-schedulin/crewMemberId :meter-reading-vending-collection-route-schedulin/crewName :meter-reading-vending-collection-route-schedulin/crewRole :meter-reading-vending-collection-route-schedulin/certificationLevel :meter-reading-vending-collection-route-schedulin/lastActiveDate :meter-reading-vending-collection-route-schedulin/isAvailable :meter-reading-vending-collection-route-schedulin/routeId])
+    (:invariant "Field crew members must have a verified identity record before any route assignment; certification level must be >= 2 for vending-machine ca")
+    (:meaning "identity"))
+
+  (class :meter-reading-vending-collection-route-schedulin/VendingMachineUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:meter-reading-vending-collection-route-schedulin/DomainGovernedArtifact])
+    (:primary-key :meter-reading-vending-collection-route-schedulin/machineId)
+    (:required [:meter-reading-vending-collection-route-schedulin/machineId :meter-reading-vending-collection-route-schedulin/machineLocation :meter-reading-vending-collection-route-schedulin/lastCollectionDate :meter-reading-vending-collection-route-schedulin/collectedAmount :meter-reading-vending-collection-route-schedulin/needsRestock :meter-reading-vending-collection-route-schedulin/machineStatus :meter-reading-vending-collection-route-schedulin/routeId])
+    (:invariant "Once a GovernorApprovalRecord is finalized (isFinalized = true), its auditTrailHash must remain immutable and any modification attempt must")
+    (:meaning "audit-ledger"))
+
+  (class :meter-reading-vending-collection-route-schedulin/MeterReadingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:meter-reading-vending-collection-route-schedulin/DomainGovernedArtifact])
+    (:primary-key :meter-reading-vending-collection-route-schedulin/readingId)
+    (:required [:meter-reading-vending-collection-route-schedulin/readingId :meter-reading-vending-collection-route-schedulin/meterId :meter-reading-vending-collection-route-schedulin/readingValue :meter-reading-vending-collection-route-schedulin/readingTimestamp :meter-reading-vending-collection-route-schedulin/isVerified :meter-reading-vending-collection-route-schedulin/readingMethod :meter-reading-vending-collection-route-schedulin/routeId])
+    (:invariant "VendingMachineUnit.collectedAmount must be reconciled against the corresponding SupplyCoordinationOrder within 48 hours of collection; discr")
+    (:meaning "billing-accuracy"))
+
+  (class :meter-reading-vending-collection-route-schedulin/SupplyCoordinationOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:meter-reading-vending-collection-route-schedulin/DomainGovernedArtifact])
+    (:primary-key :meter-reading-vending-collection-route-schedulin/orderId)
+    (:required [:meter-reading-vending-collection-route-schedulin/orderId :meter-reading-vending-collection-route-schedulin/orderType :meter-reading-vending-collection-route-schedulin/requestedDate :meter-reading-vending-collection-route-schedulin/fulfilledDate :meter-reading-vending-collection-route-schedulin/quantity :meter-reading-vending-collection-route-schedulin/isFulfilled :meter-reading-vending-collection-route-schedulin/machineId])
+    (:invariant "No FieldCrewMember may be assigned to more than 2 concurrent routes; isAvailable must be false if the crew member has an active route overla")
+    (:meaning "worker-safety"))
+
+  (class :meter-reading-vending-collection-route-schedulin/GovernorApprovalRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:meter-reading-vending-collection-route-schedulin/DomainGovernedArtifact])
+    (:primary-key :meter-reading-vending-collection-route-schedulin/approvalId)
+    (:required [:meter-reading-vending-collection-route-schedulin/approvalId :meter-reading-vending-collection-route-schedulin/decisionOutcome :meter-reading-vending-collection-route-schedulin/governorTimestamp :meter-reading-vending-collection-route-schedulin/escalationLevel :meter-reading-vending-collection-route-schedulin/auditTrailHash :meter-reading-vending-collection-route-schedulin/isFinalized])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An approval or escalation record produced by the MeterReadingGovernor during the :govern -> :decide -> :commit pipeline stage."))
+
+  (relation :meter-reading-vending-collection-route-schedulin/routeAssignedCrew
+    (:from :meter-reading-vending-collection-route-schedulin/MeterReadingRoute)
+    (:to :meter-reading-vending-collection-route-schedulin/FieldCrewMember)
+    (:foreign-key :meter-reading-vending-collection-route-schedulin/routeId))
+
+  (relation :meter-reading-vending-collection-route-schedulin/routeCoversVendingUnit
+    (:from :meter-reading-vending-collection-route-schedulin/MeterReadingRoute)
+    (:to :meter-reading-vending-collection-route-schedulin/VendingMachineUnit)
+    (:foreign-key :meter-reading-vending-collection-route-schedulin/routeId))
+
+  (relation :meter-reading-vending-collection-route-schedulin/routeContainsReading
+    (:from :meter-reading-vending-collection-route-schedulin/MeterReadingRoute)
+    (:to :meter-reading-vending-collection-route-schedulin/MeterReadingRecord)
+    (:foreign-key :meter-reading-vending-collection-route-schedulin/routeId))
+
+  (relation :meter-reading-vending-collection-route-schedulin/vendingUnitRequiresOrder
+    (:from :meter-reading-vending-collection-route-schedulin/VendingMachineUnit)
+    (:to :meter-reading-vending-collection-route-schedulin/SupplyCoordinationOrder)
+    (:foreign-key :meter-reading-vending-collection-route-schedulin/machineId))
+
+  (relation :meter-reading-vending-collection-route-schedulin/governorApprovesRoute
+    (:from :meter-reading-vending-collection-route-schedulin/GovernorApprovalRecord)
+    (:to :meter-reading-vending-collection-route-schedulin/MeterReadingRoute)
+    (:foreign-key :meter-reading-vending-collection-route-schedulin/approvalId))
+
+  (action :meter-reading-vending-collection-route-schedulin/schedule-new-route
+    (:target :meter-reading-vending-collection-route-schedulin/MeterReadingRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new meter-reading or vending-collection route with assigned stops, crew, and scheduling parameters."))
+
+  (action :meter-reading-vending-collection-route-schedulin/assign-crew-to-route
+    (:target :meter-reading-vending-collection-route-schedulin/FieldCrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a field crew member to a specific route, updating availability and role assignments."))
+
+  (action :meter-reading-vending-collection-route-schedulin/record-meter-reading
+    (:target :meter-reading-vending-collection-route-schedulin/MeterReadingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Captures a new meter reading value with timestamp and method, submitting it to the advisor for verification."))
+
+  (action :meter-reading-vending-collection-route-schedulin/request-supply-restock
+    (:target :meter-reading-vending-collection-route-schedulin/SupplyCoordinationOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a supply coordination order for vending machine restocking or equipment replenishment."))
+
+  (action :meter-reading-vending-collection-route-schedulin/submit-governor-approval
+    (:target :meter-reading-vending-collection-route-schedulin/GovernorApprovalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a route or reading record to the MeterReadingGovernor for the :govern -> :decide -> :commit pipeline stage."))
+
+  (action :meter-reading-vending-collection-route-schedulin/escalate-governor-decision
+    (:target :meter-reading-vending-collection-route-schedulin/GovernorApprovalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a governor decision from :request-approval to human review when the escalation threshold is exceeded."))
+
+)
