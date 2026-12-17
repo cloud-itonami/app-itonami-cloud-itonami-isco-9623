@@ -1,23 +1,16 @@
-export {
-  assignCrewToRoute,
-  escalateGovernorDecision,
-  recordMeterReading,
-  requestSupplyRestock,
-  scheduleNewRoute,
-  submitGovernorApproval,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FieldCrewMember,
-  GovernorApprovalRecord,
-  MeterReadingRecord,
-  MeterReadingRoute,
-  SupplyCoordinationOrder,
-  VendingMachineUnit,
+  RepositoryAnchor,
+  Isco9623ConceptNode,
+  Isco9623CrosswalkEdge,
+  Isco9623Receipt,
+  Isco9623SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

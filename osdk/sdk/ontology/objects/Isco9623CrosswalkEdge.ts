@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MeterReadingRoute } from './MeterReadingRoute.js';
+import type { Isco9623ConceptNode } from './Isco9623ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldCrewMember {
+export namespace Isco9623CrosswalkEdge {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crewMemberId'
-    | 'crewName'
-    | 'crewRole'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
-    | 'lastActiveDate'
-    | 'routeId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRoutes: $SingleLinkAccessor<MeterReadingRoute>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9623ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +58,9 @@ export namespace FieldCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'CrewMemberId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crewMemberId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewName'
-     */
-    readonly crewName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewRole'
-     */
-    readonly crewRole: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace FieldCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'MappingRelation'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastActiveDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace FieldCrewMember {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldCrewMember, FieldCrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9623CrosswalkEdge, Isco9623CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldCrewMember.Props = keyof FieldCrewMember.Props,
-  > = $Osdk.Instance<FieldCrewMember, OPTIONS, K>;
+    K extends keyof Isco9623CrosswalkEdge.Props = keyof Isco9623CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9623CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldCrewMember.Props = keyof FieldCrewMember.Props,
+    K extends keyof Isco9623CrosswalkEdge.Props = keyof Isco9623CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldCrewMember extends $ObjectTypeDefinition {
+export interface Isco9623CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldCrewMember';
-  primaryKeyApiName: 'crewMemberId';
+  apiName: 'Isco9623CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldCrewMember.ObjectSet;
-    props: FieldCrewMember.Props;
-    linksType: FieldCrewMember.Links;
-    strictProps: FieldCrewMember.StrictProps;
-    requiredProps: 'crewMemberId';
-    apiName: 'FieldCrewMember';
-    description: "An individual crew member assigned to meter-reading or vending-machine collection routes, tracked under the governor's identity and audit ledger.";
-    displayName: 'Field Crew Member';
+    objectSet: Isco9623CrosswalkEdge.ObjectSet;
+    props: Isco9623CrosswalkEdge.Props;
+    linksType: Isco9623CrosswalkEdge.Links;
+    strictProps: Isco9623CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9623CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9623 concepts to external registries.';
+    displayName: 'ISCO-9623 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface FieldCrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRoutes: $ObjectMetadata.Link<MeterReadingRoute, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9623ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewMemberId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +193,9 @@ export interface FieldCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewMemberId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crewMemberId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewName'
-       */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewRole'
-       */
-      crewRole: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface FieldCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'MappingRelation'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastActiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface FieldCrewMember extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldCrewMember';
+    rid: 'ri.Isco9623CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'crewMemberId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldCrewMember = {
+export const Isco9623CrosswalkEdge = {
   type: 'object',
-  apiName: 'FieldCrewMember',
+  apiName: 'Isco9623CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewMemberId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldCrewMember',
+    rid: 'ri.Isco9623CrosswalkEdge',
   },
-} satisfies FieldCrewMember & { internalDoNotUseMetadata: { rid: string } } as FieldCrewMember;
+} satisfies Isco9623CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9623CrosswalkEdge;
